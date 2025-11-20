@@ -1,0 +1,251 @@
+*,
+::before,
+::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+label,
+button {
+    display: inline-block;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    vertical-align: bottom;
+}
+
+html {scroll-behavior: smooth;}
+
+body {
+    font-family: system-ui, sans-serif;
+}
+
+section {
+    padding: 1rem 4%;
+}
+
+header {
+    height: 100vh;
+    color: #fff;
+}
+
+header nav {
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 7%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+}
+
+nav .collapse {
+    display: flex;
+    gap: 1rem;
+}
+
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffd;
+    border: 2px solid rgb(214, 227, 191);
+    padding: 3px 10px;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.logo::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: 10px;
+    width: 40px;
+    height: 5px;
+    background: #ffd;
+}
+
+nav a:not(.logo) {
+    display: inline-block;
+    padding: 5px 10px;
+    transition: 0.4s all;
+    color: #fff;
+    font-weight: 500;
+    border-radius: 2px;
+}
+
+.collapse a.active,
+.collapse a:hover {
+    background: rgb(142, 192, 3);
+}
+
+.banner {
+    background: rgba(0, 0, 0, 0.7) url(./banner.jpg) no-repeat center/cover;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+}
+
+.banner h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    text-shadow: 0 0 15px #222;
+}
+
+.banner .btns {
+    display: flex;
+    gap: 20px;
+    margin-top: 1rem;
+}
+
+.banner .btns button {
+    width: 120px;
+    height: auto;
+    padding: 10px 16px;
+    background: rgb(142, 192, 3);
+    cursor: pointer;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 18px;
+    transition: 0.4s;
+    box-shadow: 0 0 5px #888;
+}
+
+.btns button:hover {
+    background: rgb(124, 169, 3);
+}
+
+nav #menu-bar {
+    cursor: pointer;
+    display: none;
+}
+
+.wrap-1 {
+    background: #dee;
+}
+.wrap-1 h2 {margin: 10px 0;}
+.wrap-1 p {text-align: justify;}
+
+.footer-container {
+    display: flex;
+    flex-flow: row wrap;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 1rem 4%;
+    text-align: center;
+}
+
+.footer-container .col {width: 25%;}
+.footer-container h4 {color: #eae0e0; margin: 15px 0;}
+
+.footer-container .links {
+    display: inline-flex; 
+    flex-direction: column;
+}
+
+.links a {color: #a18fd5; display: inline-block; padding: 4px; transition: color 0.3s;}
+.links a:hover {color: blue;}
+
+.social a {
+    color: rgb(239, 187, 187);
+    font-size: 1.4rem;
+}
+
+.social a:hover {color: rgb(255, 92, 119);}
+
+footer .author {
+    color: red;
+    padding: 1.8rem;
+    background: rgba(0, 0, 0, 0.8);
+    text-align: center;
+    font-size: 14px;
+    color: #838787;
+    border-top: 1px solid #555;
+}
+
+
+
+
+/* break-points */
+
+@media screen and (max-width: 767px) {
+
+    header nav {
+        padding: 10px 3%;
+    }
+
+    nav #menu-bar {
+        display: block;
+        padding: 5px 10px;
+        display: inline-block;
+    }
+
+    nav #menu-bar {
+        color: #ddd;
+        font-weight: bold;
+        font-size: 1.3rem;
+    }
+
+    nav .collapse {
+        position: absolute;
+        width: 100%;
+        left: -100%;
+        top: 61px;
+        background: rgba(0, 0, 0, 0.8);
+        flex-direction: column;
+        gap: 12px;
+        padding: 1rem 0;
+        text-align: center;
+        z-index: 99;
+        transition: 0.4s all;
+    }
+
+    .collapse.show {
+        left: 0;
+    }
+
+    .collapse a.active,
+    .collapse a:hover {
+        background: none;
+    }
+
+    .collapse a {
+        display: block;
+        width: 100%;
+    }
+
+    .banner h1 {
+        font-size: 3rem;
+        padding: 0 1rem;
+    }
+
+    .footer-container .col { width: 50%;}
+}
+
+@media screen and (max-width: 480px) {
+    .banner h1 {
+        font-size: 2.5rem;
+    }
+
+    .footer-container .col { width: 100%;}
+    .footer-container .links {display: flex;}
+
+    /* footer .links {display: flex; flex-direction: column;} */
+    
+
+
+}
